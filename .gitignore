@@ -4,3 +4,8 @@
 !/.gitignore
 !/README.md
 !/.agents/
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
