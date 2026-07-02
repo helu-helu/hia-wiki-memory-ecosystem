@@ -196,12 +196,18 @@ def update_or_create_file(wiki_dir: str, tier: str, filename: str, title: str, s
 
             # Note: We intentionally do not preserve 'needs_review' flag, effectively "rewarming" the file.
             
+            # Remove any leading title from the content to prevent duplication
+            clean_content = content.lstrip()
+            title_pattern = re.compile(r'^#\s*' + re.escape(title) + r'\s*\n+', re.IGNORECASE)
+            while title_pattern.match(clean_content):
+                clean_content = title_pattern.sub('', clean_content)
+                clean_content = clean_content.lstrip()
+            
             yaml_block = yaml.dump(frontmatter, sort_keys=False, default_flow_style=False)
-            final_content = f"---\n{yaml_block}---\n\n# {title}\n\n{content}\n"
+            final_content = f"---\n{yaml_block}---\n\n# {title}\n\n{clean_content}\n"
             
             with open(file_path, 'w', encoding='utf-8') as f:
-                f.write(final_content)
-                
+                f.write(final_content)                
             # Update manifest files safely under the same lock
             update_manifest(wiki_path, tier, relative_path)
             
