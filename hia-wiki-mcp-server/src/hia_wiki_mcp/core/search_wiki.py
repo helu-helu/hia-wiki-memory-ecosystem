@@ -217,4 +217,4 @@ if __name__ == "__main__":
     parser.add_argument("--include-cold", action="store_true", help="Include cold tier files in search")
     
     args = parser.parse_args()
-    search_wiki(args.dir, args.query, args.top, args.tags, args.include_cold)
+    print(search_wiki(args.dir, args.query, args.top, args.tags, args.include_cold))
