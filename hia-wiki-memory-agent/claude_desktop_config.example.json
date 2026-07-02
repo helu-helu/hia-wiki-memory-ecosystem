@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "hia-wiki-memory": {
+      "command": "python",
+      "args": [
+        "-m",
+        "hia_wiki_mcp.server",
+        "--dir",
+        "D:/HELU/Document Vaults/Hia-Wiki-Memory"
+      ]
+    }
+  }
+}

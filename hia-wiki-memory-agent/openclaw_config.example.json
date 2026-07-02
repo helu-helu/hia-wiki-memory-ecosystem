@@ -1,0 +1,12 @@
+{
+  "name": "Hia Wiki Librarian",
+  "description": "An uncompromising knowledge architect that manages the Hia Wiki Memory ecosystem.",
+  "system_prompt_file": "prompts/librarian_system_prompt.md",
+  "mcp_servers": [
+    {
+      "name": "hia-wiki-memory",
+      "command": "python",
+      "args": ["-m", "hia_wiki_mcp.server", "--dir", "D:/HELU/Document Vaults/Hia-Wiki-Memory"]
+    }
+  ]
+}
